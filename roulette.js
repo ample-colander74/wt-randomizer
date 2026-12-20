@@ -3,6 +3,553 @@
    Version 3.1.0
    Roulette & Sound Update
    ========================================== */
+/* ==========================================
+   WT RANDOMIZER
+   3.1.2.3 CONTROLS & SETTINGS FIX
+   ========================================== */
+
+(function () {
+    "use strict";
+
+    if (window.WTControls3123Loaded) return;
+    window.WTControls3123Loaded = true;
+
+    const style = document.createElement("style");
+
+    style.id = "wt-controls-3123";
+
+    style.textContent = `
+
+    /* ======================================
+       LIGHT THEME - CHOICE BUTTONS
+       ====================================== */
+
+    html[data-wt-theme="light"]
+    body #home .panel .wt-choice > button {
+
+        background: #edf1eb !important;
+
+        color: #26372b !important;
+
+        border: 1px solid #bdc9bc !important;
+
+        border-radius: 9px !important;
+
+        box-shadow: none !important;
+
+        font-weight: 650 !important;
+
+        min-height: 45px;
+
+        -webkit-tap-highlight-color: transparent;
+
+        transition:
+            background-color .15s ease,
+            border-color .15s ease,
+            color .15s ease,
+            box-shadow .15s ease;
+
+    }
+
+    /* SELECTED BUTTONS */
+
+    html[data-wt-theme="light"]
+    body #home .panel .wt-choice > button.chosen {
+
+        background: linear-gradient(
+            180deg,
+            #ffbd70,
+            #f3a345
+        ) !important;
+
+        color: #382008 !important;
+
+        border: 1px solid #c66b12 !important;
+
+        box-shadow:
+            inset 0 0 0 1px #d77b1a,
+            0 2px 4px rgba(153,80,12,.14)
+            !important;
+
+        font-weight: 800 !important;
+
+        opacity: 1 !important;
+
+        text-shadow: none !important;
+
+    }
+
+    /* DARK THEME - SELECTED BUTTONS */
+
+    html[data-wt-theme="dark"]
+    body #home .panel .wt-choice > button.chosen {
+
+        background: linear-gradient(
+            180deg,
+            #67431f,
+            #493019
+        ) !important;
+
+        color: #ffca80 !important;
+
+        border: 1px solid #f3a044 !important;
+
+        box-shadow:
+            inset 0 0 0 1px #dd882b55,
+            0 0 9px #f39a3715 !important;
+
+        font-weight: 800 !important;
+
+    }
+
+    /* BUTTON FEEDBACK */
+
+    body #home .wt-choice > button:active:not(:disabled) {
+
+        transform: scale(.96);
+
+        filter: brightness(.94);
+
+    }
+
+    /* ======================================
+       SOUND SETTINGS
+       ====================================== */
+
+    html[data-wt-theme="light"]
+    body .wt-volume .wt-volume-value {
+
+        color: #914600 !important;
+
+        font-weight: 800 !important;
+
+        opacity: 1 !important;
+
+        text-shadow: none !important;
+
+    }
+
+    html[data-wt-theme="dark"]
+    body .wt-volume .wt-volume-value {
+
+        color: #ffc16c !important;
+
+        font-weight: 750 !important;
+
+    }
+
+    #wtSoundContainer311 .wt-volume {
+
+        width: 100%;
+
+        margin-top: 8px;
+
+        margin-bottom: 12px;
+
+    }
+
+    #wtSoundContainer311 .wt-volume input {
+
+        min-width: 0;
+
+    }
+
+    #wtSoundContainer311 .check {
+
+        margin-top: 5px;
+
+        margin-bottom: 15px;
+
+    }
+
+    #wtSoundContainer311 button.full {
+
+        width: 100%;
+
+        min-height: 46px;
+
+        margin-bottom: 4px;
+
+    }
+
+    #wtSoundContainer311 h3 {
+
+        margin-top: 14px;
+
+    }
+
+    html[data-wt-theme="light"]
+    #wtSoundContainer311 h3 {
+
+        color: #46594c !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    #wtSoundContainer311 button.full {
+
+        background: #e9efe6 !important;
+
+        color: #263b2a !important;
+
+        border-color: #b7c6b4 !important;
+
+    }
+
+    /* ======================================
+       ROULETTE DURATION PANEL
+       ====================================== */
+
+    #wtDurationPanel3123 .wt-choice {
+
+        margin-bottom: 0;
+
+    }
+
+    #wtDurationPanel3123 h2 {
+
+        margin-top: 0;
+
+    }
+
+    html[data-wt-theme="light"]
+    #wtDurationPanel3123 h2 {
+
+        color: #24372b !important;
+
+    }
+
+    /* ======================================
+       LINEUP CARDS - LIGHT
+       ====================================== */
+
+    html[data-wt-theme="light"]
+    body #home #setupResult .wt-slot {
+
+        background: #f9faf7 !important;
+
+        border: 1px solid #bdc9bc !important;
+
+        color: #24372b !important;
+
+        border-radius: 11px !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    body #home #setupResult .wt-slot-title {
+
+        color: #52664f !important;
+
+        font-weight: 750 !important;
+
+        opacity: 1 !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    body #home #setupResult .wt-slot-name {
+
+        color: #8b4200 !important;
+
+        font-weight: 850 !important;
+
+        opacity: 1 !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    body #home #setupResult .wt-slot .muted {
+
+        color: #405743 !important;
+
+        opacity: 1 !important;
+
+    }
+
+    /* LOCKED VEHICLES */
+
+    html[data-wt-theme="light"]
+    body #home #setupResult .wt-slot.locked {
+
+        background: #fff0db !important;
+
+        border: 1px solid #dc8427 !important;
+
+        box-shadow:
+            inset 4px 0 0 #e68d2c !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    body #home #setupResult
+    .wt-slot.locked .wt-slot-title {
+
+        color: #8e4808 !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    body #home #setupResult
+    .wt-slot.locked .wt-slot-tools button:first-child {
+
+        background: #ffb75e !important;
+
+        color: #382008 !important;
+
+        border-color: #c66b12 !important;
+
+        font-weight: 800 !important;
+
+    }
+
+    /* ======================================
+       CURRENT ROULETTE CELL
+       ====================================== */
+
+    html[data-wt-theme="light"]
+    body #home #wtTrack > .wt-cell-selected {
+
+        background: #ffebcd !important;
+
+        border-color: #df8121 !important;
+
+        color: #803a00 !important;
+
+        box-shadow:
+            inset 0 0 0 2px #e18725 !important;
+
+    }
+
+    html[data-wt-theme="light"]
+    body #home #wtTrack
+    > .wt-cell-selected .wt-cell-name,
+
+    html[data-wt-theme="light"]
+    body #home #wtTrack
+    > .wt-cell-selected .wt-cell-sub {
+
+        color: #803a00 !important;
+
+        opacity: 1 !important;
+
+    }
+
+    /* ACCESSIBILITY */
+
+    html.wt-no-effects
+    body #home .wt-choice > button {
+
+        transition: none !important;
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        body #home .wt-choice > button {
+
+            transition: none !important;
+
+        }
+    }
+
+    `;
+
+    document.head.appendChild(style);
+
+    /* ======================================
+       SEPARATE SOUND AND DURATION
+       ====================================== */
+
+    function separateSettings() {
+
+        const volume = document.querySelector(
+            ".wt-volume"
+        );
+
+        if (!volume) return;
+
+        const soundPanel = volume.closest(".panel");
+
+        if (!soundPanel) return;
+
+        const speedBox = soundPanel.querySelector(
+            ".wt-choice"
+        );
+
+        if (!speedBox) return;
+
+        if (
+            document.getElementById(
+                "wtDurationPanel3123"
+            )
+        ) return;
+
+        const durationHeading =
+            speedBox.previousElementSibling;
+
+        const durationPanel =
+            document.createElement("div");
+
+        durationPanel.className = "panel";
+
+        durationPanel.id = "wtDurationPanel3123";
+
+        const title = document.createElement("h2");
+
+        const labels =
+            "Продолжительность рулетки|" +
+            "Roulette duration|" +
+            "Duración de la ruleta";
+
+        title.dataset.t = labels;
+
+        title.textContent =
+            typeof tr === "function"
+                ? tr(labels)
+                : labels.split("|")[0];
+
+        durationPanel.appendChild(title);
+
+        if (
+            durationHeading &&
+            durationHeading.tagName === "H3"
+        ) {
+
+            durationHeading.remove();
+
+        }
+
+        durationPanel.appendChild(speedBox);
+
+        const animation =
+            document.getElementById("animation");
+
+        const mainSettings =
+            animation?.closest(".panel");
+
+        if (mainSettings) {
+
+            mainSettings.after(durationPanel);
+
+        } else {
+
+            soundPanel.before(durationPanel);
+
+        }
+
+        const target =
+            document.getElementById(
+                "wtSoundContainer311"
+            );
+
+        const section =
+            document.getElementById(
+                "wtAudioSection311"
+            );
+
+        const note =
+            document.getElementById(
+                "wtSoundNote311"
+            );
+
+        if (target && section) {
+
+            const oldHeading =
+                soundPanel.querySelector("h2");
+
+            if (oldHeading) {
+
+                oldHeading.remove();
+
+            }
+
+            target.appendChild(soundPanel);
+
+            section.hidden = false;
+
+            if (note) {
+
+                const noteText =
+                    "Громкость и звуковые эффекты сохраняются автоматически.|" +
+                    "Volume and sound effects are saved automatically.|" +
+                    "El volumen y los efectos de sonido se guardan automáticamente.";
+
+                note.dataset.wt311Text = noteText;
+
+                note.textContent =
+                    typeof tr === "function"
+                        ? tr(noteText)
+                        : noteText.split("|")[0];
+
+            }
+
+        }
+
+    }
+
+    /* ======================================
+       ACCESSIBLE SELECTED STATES
+       ====================================== */
+
+    function updateAccessibility() {
+
+        document.querySelectorAll(
+            "#home .wt-choice > button"
+        ).forEach(function (button) {
+
+            button.setAttribute(
+                "aria-pressed",
+                String(
+                    button.classList.contains("chosen")
+                )
+            );
+
+        });
+
+    }
+
+    function initialize() {
+
+        separateSettings();
+
+        updateAccessibility();
+
+        document.querySelectorAll(
+            "#home .wt-choice"
+        ).forEach(function (group) {
+
+            const observer = new MutationObserver(
+                updateAccessibility
+            );
+
+            observer.observe(group, {
+                childList: true
+            });
+
+        });
+
+        console.info(
+            "WT Randomizer 3.1.2.3 controls loaded"
+        );
+
+    }
+
+    if (document.readyState === "complete") {
+
+        initialize();
+
+    } else {
+
+        window.addEventListener(
+            "load",
+            initialize,
+            { once: true }
+        );
+
+    }
+
+})();
 
 (function () {
 
