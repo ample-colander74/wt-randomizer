@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="WT Randomizer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>WT Randomizer</title>
+
+<style>
+:root{
+--bg:#101416;
+--panel:#1b2225;
+--card:#252e31;
+--line:#394447;
+--text:#eef0e9;
+--muted:#9ca9a7;
+--orange:#f39a37;
+--gold:#ffbd65;
+--green:#93b97b;
+--red:#ed7870;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:
+radial-gradient(ellipse at top,#303a36 0%,transparent 55%),
+var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+min-height:100vh;
+padding-bottom:calc(100px + env(safe-area-inset-bottom));
+}
+header{
+background:#14191cef;
+border-bottom:2px solid var(--orange);
+padding:calc(17px + env(safe-area-inset-top)) 16px 17px;
+}
+.header{
+max-width:1100px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+.logo{
+font-weight:950;
+font-size:clamp(18px,5vw,27px);
+letter-spacing:1px;
+}
+.logo b{color:var(--orange)}
+.sub{
+font-size:9px;
+letter-spacing:2.5px;
+margin-top:6px;
+color:var(--muted);
+}
+main{
+max-width:1100px;
+margin:auto;
+padding:14px;
+}
+button,input,select{
+font-family:inherit;
+font-size:16px;
+}
+button{
+background:linear-gradient(#303a3e,#242b2f);
+color:var(--text);
+border:1px solid var(--line);
+padding:13px;
+border-radius:7px;
+font-weight:600;
+cursor:pointer;
+min-height:45px;
+touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+button:hover{border-color:var(--orange)}
+select,input:not([type=checkbox]){
+width:100%;
+min-width:0;
+padding:12px;
+background:#111719;
+border:1px solid var(--line);
+color:white;
+border-radius:7px;
+}
+input[type=checkbox]{
+width:21px;
+height:21px;
+accent-color:var(--orange);
+flex-shrink:0;
+}
+#language{
+width:77px;
+font-size:14px;
+padding:9px;
+}
+h2{
+font-size:18px;
+letter-spacing:.6px;
+margin:0 0 15px;
+}
+h3{
+font-size:12px;
+color:var(--muted);
+letter-spacing:1px;
+text-transform:uppercase;
+margin:16px 0 10px;
+}
+.panel{
+background:linear-gradient(135deg,#20282b,#191f22);
+border:1px solid var(--line);
+border-radius:10px;
+padding:15px;
+margin-bottom:13px;
+box-shadow:0 6px 18px #0002;
+}
+.page{display:none}
+.page.active{
+display:block;
+animation:appear .2s ease;
+}
+@keyframes appear{
+from{opacity:.4;transform:translateY(4px)}
+to{opacity:1;transform:translateY(0)}
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:9px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+margin-bottom:13px;
+}
+.stat{
+background:#1d2528;
+border:1px solid var(--line);
+border-left:3px solid #b68142;
+padding:13px 9px;
+border-radius:7px;
+min-width:0;
+}
+.stat strong{
+display:block;
+font-size:26px;
+color:var(--gold);
+}
+.stat span{
+display:block;
+font-size:10px;
+color:var(--muted);
+margin-top:5px;
+overflow-wrap:anywhere;
+}
+.hero{
+background:
+linear-gradient(180deg,#18231c44,#13191bee),
+repeating-linear-gradient(45deg,
+#344239 0px,#344239 1px,
+#28332e 1px,#28332e 24px);
+min-height:330px;
+position:relative;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+.hero:before{
+content:"";
+position:absolute;
+width:260px;
+height:260px;
+border:1px solid #aabb991f;
+border-radius:50%;
+pointer-events:none;
+}
+.hero:after{
+content:"";
+position:absolute;
+inset:9px;
+border:1px solid #ffffff0b;
+pointer-events:none;
+}
+.hero>*{z-index:1}
+.status{
+font-size:11px;
+letter-spacing:3px;
+color:#acb9aa;
+}
+.tank{
+width:86%;
+max-width:340px;
+margin:14px 0;
+filter:drop-shadow(0 9px 9px #0008);
+}
+.vehicle{
+color:var(--gold);
+font-size:clamp(24px,7vw,39px);
+font-weight:900;
+max-width:100%;
+overflow-wrap:anywhere;
+}
+.info{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:6px;
+margin:13px 0;
+}
+.badge{
+font-size:12px;
+background:#12191c;
+border:1px solid #4b5757;
+padding:7px 10px;
+border-radius:5px;
+}
+.primary{
+width:100%;
+background:linear-gradient(#ffaf45,#df7c1e);
+border:1px solid #f8b765;
+color:#211609;
+padding:19px 10px;
+font-size:17px;
+font-weight:900;
+letter-spacing:.5px;
+margin-bottom:10px;
+box-shadow:0 4px 20px #ed8c2520;
+}
+.full{
+width:100%;
+margin-bottom:10px;
+}
+.muted{
+color:var(--muted);
+font-size:13px;
+line-height:1.55;
+}
+.row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:9px;
+}
+.check{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px 0;
+min-height:46px;
+font-size:14px;
+}
+.small{
+padding:8px 11px;
+font-size:13px;
+min-height:38px;
+}
+.active-chip{
+background:#49351f;
+border-color:var(--orange);
+color:var(--gold);
+}
+.chip{
+font-size:14px;
+padding:12px 7px;
+overflow-wrap:anywhere;
+}
+.ranks{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:7px;
+}
+.ranks button{padding:10px 2px}
+.danger{color:var(--red)}
+.green{color:var(--green)}
+.item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:14px 11px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:7px;
+margin-bottom:8px;
+}
+.item strong{
+font-size:15px;
+overflow-wrap:anywhere;
+}
+.item div{min-width:0}
+.item .muted{font-size:12px}
+.item.owned{
+border-left:3px solid var(--green);
+}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+background:#171e21f7;
+border-top:1px solid #424b4b;
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+z-index:10;
+backdrop-filter:blur(18px);
+-webkit-backdrop-filter:blur(18px);
+}
+nav button{
+border:none;
+background:none;
+min-width:0;
+font-size:10px;
+padding:7px 1px;
+color:var(--muted);
+overflow-wrap:anywhere;
+}
+nav button i{
+font-style:normal;
+font-size:21px;
+display:block;
+margin-bottom:5px;
+}
+nav button.current{
+background:#f39a3715;
+color:var(--orange);
+}
+#toast{
+position:fixed;
+bottom:calc(95px + env(safe-area-inset-bottom));
+left:50%;
+transform:translateX(-50%);
+background:#303c40;
+border:1px solid var(--orange);
+border-radius:8px;
+padding:14px;
+width:max-content;
+max-width:90%;
+display:none;
+text-align:center;
+z-index:30;
+font-size:14px;
+}
+hr{
+border:0;
+border-top:1px solid var(--line);
+margin:16px 0;
+}
+.rolling{
+animation:rolling .15s infinite alternate;
+}
+@keyframes rolling{
+from{transform:translateX(-18px);opacity:.5}
+to{transform:translateX(18px);opacity:1}
+}
+.win{animation:win .4s ease}
+@keyframes win{
+from{transform:scale(.8);opacity:.2}
+to{transform:scale(1);opacity:1}
+}
+.field{margin-bottom:12px}
+.field label{
+font-size:12px;
+display:block;
+color:var(--muted);
+margin:0 0 7px;
+}
+footer{
+text-align:center;
+color:#74817f;
+font-size:11px;
+padding:18px;
+}
+[hidden]{display:none!important}
+@media(min-width:800px){
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+gap:18px;
+}
+.hero{min-height:420px}
+nav{
+max-width:700px;
+margin:auto;
+border-radius:14px 14px 0 0;
+}
+nav button{font-size:13px}
+main{padding:25px}
+#database,#ownedList{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+}
+@media(max-width:350px){
+main{padding:8px}
+.panel{padding:12px}
+nav button{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header">
+<div>
+<div class="logo">WT <b>//</b> RANDOMIZER</div>
+<div class="sub">GROUND FORCES • 3.0 BETA</div>
+</div>
+<select id="language" aria-label="Language">
+<option value="ru">RU</option>
+<option value="en">EN</option>
+<option value="es">ES</option>
+</select>
+</div>
+</header>
+
+<main>
+
+<div id="warning" class="panel" hidden></div>
+
+<section id="home" class="page active">
+
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<span data-t="Ангар|Hangar|Hangar"></span>
+</div>
+<div class="stat">
+<strong id="available">0</strong>
+<span data-t="Доступно|Available|Disponibles"></span>
+</div>
+<div class="stat">
+<strong id="count">0</strong>
+<span data-t="Выборов|Rolls|Giros"></span>
+</div>
+</div>
+
+<div class="layout">
+
+<div>
+
+<div class="panel hero">
+
+<div class="status" id="status"></div>
+
+<svg class="tank" viewBox="0 0 350 160"
+xmlns="http://www.w3.org/2000/svg"
+aria-hidden="true">
+
+<ellipse cx="162" cy="143" rx="141" ry="10"
+fill="#101814" opacity=".7"/>
+
+<path d="M28 98 L51 74 L240 74 L286 98
+L267 130 L54 130Z"
+fill="#45513d" stroke="#839073" stroke-width="2"/>
+
+<path d="M28 93 L57 62 L234 62 L284 93Z"
+fill="#7b8867"/>
+
+<path d="M67 62 L103 43 L165 36
+L212 48 L233 65Z"
+fill="#a0ac85"/>
+
+<path d="M165 36 L211 48 L233 65 L184 65Z"
+fill="#72805d"/>
+
+<path d="M105 44 L92 8"
+stroke="#9cab83" stroke-width="2"/>
+
+<rect x="121" y="29" width="34" height="10"
+rx="3" fill="#7b896a"/>
+
+<rect x="191" y="45" width="143" height="9"
+rx="2" fill="#899674"/>
+
+<rect x="320" y="42" width="27" height="15"
+rx="2" fill="#6b7856"/>
+
+<path d="M50 101 H265 L249 132 H66Z"
+fill="#293427" stroke="#758461" stroke-width="5"/>
+
+<g fill="#526444" stroke="#9daa82" stroke-width="3">
+<circle cx="66" cy="110" r="14"/>
+<circle cx="100" cy="116" r="17"/>
+<circle cx="137" cy="116" r="17"/>
+<circle cx="174" cy="116" r="17"/>
+<circle cx="211" cy="116" r="17"/>
+<circle cx="246" cy="110" r="14"/>
+</g>
+
+<g fill="#293724">
+<circle cx="66" cy="110" r="5"/>
+<circle cx="100" cy="116" r="6"/>
+<circle cx="137" cy="116" r="6"/>
+<circle cx="174" cy="116" r="6"/>
+<circle cx="211" cy="116" r="6"/>
+<circle cx="246" cy="110" r="5"/>
+</g>
+
+<path d="M58 68 H219"
+stroke="#b5be9a" stroke-width="2"/>
+
+<path d="M81 82 H253"
+stroke="#586648" stroke-width="3"/>
+
+</svg>
+
+<div class="vehicle" id="vehicle"></div>
+<div class="info" id="info"></div>
+<div class="muted" id="hint"></div>
+
+</div>
+
+<button class="primary" id="roll"
+onclick="spin()"
+data-t="🎲 ЗАПУСТИТЬ РУЛЕТКУ|🎲 RANDOM VEHICLE|🎲 GIRAR RULETA">
+</button>
+
+<button class="full" onclick="setup()"
+data-t="⚔️ Собрать сетап|⚔️ Random lineup|⚔️ Crear alineación">
+</button>
+
+<div id="setupResult"></div>
+
+</div>
+
+<div>
+
+<div class="panel" id="start">
+
+<h2 data-t="Начало работы|Getting started|Primeros pasos"></h2>
+
+<p class="muted"
+data-t="Отметь купленную технику в каталоге или попробуй демонстрационный ангар.|Select owned vehicles in the catalog or try the demo hangar.|Selecciona tus vehículos en el catálogo o prueba el hangar de demostración.">
+</p>
+
+<button class="primary" onclick="demo()"
+data-t="ДЕМО-АНГАР|DEMO HANGAR|HANGAR DE PRUEBA">
+</button>
+
+<button class="full" onclick="go('tree')"
+data-t="Выбрать технику|Select vehicles|Elegir vehículos">
+</button>
+
+</div>
+
+<div class="panel">
+
+<div class="row">
+<h2 data-t="⚙ Фильтры|⚙ Filters|⚙ Filtros"></h2>
+<button class="small" onclick="go('filters')"
+data-t="Изменить|Edit|Editar"></button>
+</div>
+
+<p class="muted" id="summary"></p>
+
+<hr>
+
+<label class="check">
+<input type="checkbox" id="repeat" checked>
+<span data-t="Без повторений|No repeats|Sin repeticiones"></span>
+</label>
+
+<label class="check">
+<input type="checkbox" id="animation" checked>
+<span data-t="Анимация|Animation|Animación"></span>
+</label>
+
+<button class="full" onclick="resetUsed()"
+data-t="↻ Сбросить повторения|↻ Reset repeats|↻ Reiniciar selección">
+</button>
+
+</div>
+
+<div class="panel">
+<h2 data-t="Состав сетапа|Lineup settings|Ajustes de alineación"></h2>
+
+<div class="field">
+<label data-t="Количество машин|Vehicles|Vehículos"></label>
+<select id="size">
+<option>2</option>
+<option selected>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+</div>
+
+<div class="field">
+<label data-t="Разница БР|BR spread|Diferencia de BR"></label>
+<select id="spread">
+<option>0</option>
+<option>0.3</option>
+<option selected>0.7</option>
+<option>1.0</option>
+<option>2.0</option>
+</select>
+</div>
+
+<p class="muted"
+data-t="Сетап собирается из техники одной нации.|Lineups use vehicles from one nation.|La alineación usa vehículos de una sola nación.">
+</p>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="filters" class="page">
+
+<div class="layout">
+<div>
+
+<div class="panel">
+<h2 data-t="🌍 Нации|🌍 Nations|🌍 Naciones"></h2>
+
+<div class="grid">
+<button class="small" onclick="group('n',true)"
+data-t="Все|All|Todas"></button>
+<button class="small" onclick="group('n',false)"
+data-t="Снять все|Clear|Ninguna"></button>
+</div>
+
+<br>
+<div id="nationChips" class="grid"></div>
+</div>
+
+<div class="panel">
+<h2 data-t="🎖 Ранги|🎖 Ranks|🎖 Rangos"></h2>
+
+<div class="grid">
+<button class="small" onclick="group('r',true)"
+data-t="Все|All|Todos"></button>
+<button class="small" onclick="group('r',false)"
+data-t="Снять все|Clear|Ninguno"></button>
+</div>
+
+<br>
+<div id="rankChips" class="ranks"></div>
+</div>
+
+</div>
+
+<div>
+<div class="panel">
+<h2 data-t="Боевой рейтинг|Battle Rating|Índice de batalla"></h2>
+
+<div class="grid">
+<input id="min" type="number" step=".1"
+inputmode="decimal" value="1" aria-label="Min BR">
+<input id="max" type="number" step=".1"
+inputmode="decimal" value="20" aria-label="Max BR">
+</div>
+
+<br>
+
+<div class="grid">
+<button onclick="brRange(1,3.7)">1.0 – 3.7</button>
+<button onclick="brRange(4,6.7)">4.0 – 6.7</button>
+<button onclick="brRange(7,9.7)">7.0 – 9.7</button>
+<button onclick="brRange(10,20)">10.0+</button>
+</div>
+</div>
+
+<div class="panel">
+<h2 data-t="Класс техники|Vehicle class|Clase de vehículo"></h2>
+<div id="classChips"></div>
+
+<h3 data-t="Статус техники|Vehicle status|Estado"></h3>
+
+<select id="premiumFilter">
+<option value="all" data-t="Вся техника|All vehicles|Todos"></option>
+<option value="regular" data-t="Обычная|Regular|Normales"></option>
+<option value="premium" data-t="Премиумная|Premium|Prémium"></option>
+</select>
+</div>
+
+<button class="full" onclick="resetFilters()"
+data-t="Сбросить фильтры|Reset filters|Restablecer filtros">
+</button>
+
+<button class="primary" onclick="go('home')"
+data-t="ПРИМЕНИТЬ|APPLY|APLICAR">
+</button>
+
+</div>
+</div>
+</section>
+
+<section id="tree" class="page">
+
+<div class="panel">
+
+<h2 data-t="🌳 Каталог техники|🌳 Vehicle catalog|🌳 Catálogo de vehículos"></h2>
+
+<p class="muted"
+data-t="Стартовая база. Ранги и БР демонстрационные, для режима РБ. Отметь приобретённые машины.|Starter catalog. Ranks and RB ratings are illustrative. Check owned vehicles.|Catálogo inicial. Rangos y BR de batallas realistas orientativos. Marca tus vehículos.">
+</p>
+
+<select id="treeNation"></select>
+<br><br>
+
+<input id="search" type="search" placeholder="🔍">
+
+<br><br>
+
+<div class="grid">
+<button onclick="mark(true)"
+data-t="Отметить список|Select shown|Marcar lista"></button>
+<button onclick="mark(false)"
+data-t="Снять отметки|Unselect shown|Desmarcar lista"></button>
+</div>
+
+<p id="treeCount" class="muted"></p>
+
+<div id="database"></div>
+
+</div>
+</section>
+
+<section id="hangar" class="page">
+
+<div class="panel">
+
+<h2 data-t="➕ Добавить технику|➕ Add vehicle|➕ Añadir vehículo"></h2>
+
+<form id="addForm">
+
+<div class="field">
+<label data-t="Название|Name|Nombre"></label>
+<input id="name" required maxlength="80"
+placeholder="T-34-85">
+</div>
+
+<div class="field">
+<label data-t="Нация|Nation|Nación"></label>
+<select id="nation"></select>
+</div>
+
+<div class="grid">
+
+<div class="field">
+<label data-t="Ранг|Rank|Rango"></label>
+<select id="rank"></select>
+</div>
+
+<div class="field">
+<label>BR</label>
+<input id="br" required type="number"
+min="0.1" max="30" step="0.1"
+inputmode="decimal" value="5.7">
+</div>
+
+</div>
+
+<div class="field">
+<label data-t="Тип|Class|Clase"></label>
+<select id="type"></select>
+</div>
+
+<label class="check">
+<input id="premium" type="checkbox">
+<span data-t="⭐ Премиум|⭐ Premium|⭐ Prémium"></span>
+</label>
+
+<button class="primary" type="submit"
+data-t="ДОБАВИТЬ|ADD|AÑADIR"></button>
+
+</form>
+
+</div>
+
+<div class="panel">
+
+<h2 id="hangarTitle"></h2>
+
+<button class="full" onclick="go('tree')"
+data-t="🌳 Открыть каталог|🌳 Open catalog|🌳 Abrir catálogo"></button>
+
+<button class="full" onclick="backup()"
+data-t="📤 Экспорт ангара|📤 Export hangar|📤 Exportar hangar"></button>
+
+<button class="full" onclick="$('file').click()"
+data-t="📥 Импорт ангара|📥 Import hangar|📥 Importar hangar"></button>
+
+<input type="file" accept=".json,application/json" id="file" hidden>
+
+<button class="full danger" onclick="clearOwned()"
+data-t="Очистить ангар|Clear hangar|Vaciar hangar"></button>
+
+<div id="ownedList"></div>
+
+</div>
+</section>
+
+<section id="history" class="page">
+
+<div class="panel">
+
+<div class="row">
+<h2 data-t="📜 История|📜 History|📜 Historial"></h2>
+<button class="small danger" onclick="clearLog()"
+data-t="Очистить|Clear|Borrar"></button>
+</div>
+
+<div id="log"></div>
+
+</div>
+</section>
+
+<footer>
+WT RANDOMIZER • 3.0 BETA<br>
+<span data-t="Неофициальный фанатский проект|Unofficial fan project|Proyecto de aficionados no oficial"></span>
+</footer>
+
+</main>
+
+<nav>
+<button id="nav-home" class="current" onclick="go('home')">
+<i>🎲</i><span data-t="Рулетка|Roll|Ruleta"></span>
+</button>
+
+<button id="nav-filters" onclick="go('filters')">
+<i>⚙️</i><span data-t="Фильтры|Filters|Filtros"></span>
+</button>
+
+<button id="nav-tree" onclick="go('tree')">
+<i>🌳</i><span data-t="Каталог|Catalog|Catálogo"></span>
+</button>
+
+<button id="nav-hangar" onclick="go('hangar')">
+<i>📦</i><span data-t="Ангар|Hangar|Hangar"></span>
+</button>
+
+<button id="nav-history" onclick="go('history')">
+<i>📜</i><span data-t="История|History|Historial"></span>
+</button>
+</nav>
+
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const countries=[
+"🇺🇸 США|🇺🇸 USA|🇺🇸 EE. UU.",
+"🇩🇪 Германия|🇩🇪 Germany|🇩🇪 Alemania",
+"🚩 СССР|🚩 USSR|🚩 URSS",
+"🇬🇧 Великобритания|🇬🇧 Britain|🇬🇧 Reino Unido",
+"🇯🇵 Япония|🇯🇵 Japan|🇯🇵 Japón",
+"🇨🇳 Китай|🇨🇳 China|🇨🇳 China",
+"🇮🇹 Италия|🇮🇹 Italy|🇮🇹 Italia",
+"🇫🇷 Франция|🇫🇷 France|🇫🇷 Francia",
+"🇸🇪 Швеция|🇸🇪 Sweden|🇸🇪 Suecia",
+"🇮🇱 Израиль|🇮🇱 Israel|🇮🇱 Israel"
+];
+
+const classes=[
+"Лёгкий танк|Light tank|Tanque ligero",
+"Средний танк / ОБТ|Medium tank / MBT|Tanque medio / MBT",
+"Тяжёлый танк|Heavy tank|Tanque pesado",
+"САУ|Tank destroyer|Cazacarros",
+"ЗСУ / ЗРК|SPAA|Antiaéreo"
+];
+
+const ranks=["I","II","III","IV","V","VI","VII","VIII","IX"];
+
+const source=`
+0;M2A4;1;1.0;0
+0;M3 Stuart;1;2.3;0
+0;M4A1;2;3.3;1
+0;M4;2;3.7;1
+0;M24;2;3.7;0
+0;M4A3 (76) W;4;5.7;1
+0;M18 GMC;3;6.0;0
+0;M36 GMC;3;5.3;3
+0;M26;4;6.7;1
+0;T26E5;4;6.7;2
+0;T34;4;6.7;2
+0;M46;5;7.0;1
+0;M60;5;8.0;1
+0;M163;5;7.7;4
+0;M1 Abrams;7;10.7;1
+0;M1A1;7;11.7;1
+0;M1A2;7;12.0;1
+0;M1A2 SEP;8;12.7;1
+0;M1A1 Click-Bait;7;11.7;1;1
+1;Pz.II C;1;1.3;0
+1;Pz.III L;2;3.0;1
+1;Pz.IV F2;2;3.3;1
+1;Pz.IV H;2;3.7;1
+1;StuG III G;2;4.0;3
+1;Wirbelwind;3;3.7;4
+1;Tiger H1;3;5.7;2
+1;Tiger E;3;6.0;2
+1;Panther D;3;5.3;1
+1;Panther A;4;6.0;1
+1;Panther G;4;6.0;1
+1;Panther F;4;6.0;1
+1;Tiger II (P);4;6.7;2
+1;Tiger II (H);4;6.7;2
+1;Jagdpanther;4;6.3;3
+1;Jagdtiger;5;6.7;3
+1;Maus;5;7.7;2
+1;Leopard 1;5;8.0;1
+1;Leopard A1A1;6;9.0;1
+1;Gepard;6;8.3;4
+1;Leopard 2A4;7;10.7;1
+1;Leopard 2A5;7;12.0;1
+1;Leopard 2A6;8;12.3;1
+1;Leopard 2A7V;8;12.7;1
+1;Leopard 2 (PzBtl 123);7;10.7;1;1
+2;БТ-5;1;1.0;0
+2;БТ-7;1;1.3;0
+2;Т-26;1;1.0;0
+2;Т-50;2;2.7;0
+2;Т-34 (1940);2;3.3;1
+2;Т-34 (1941);2;3.7;1
+2;Т-34 (1942);2;3.7;1
+2;КВ-1 (Л-11);2;3.7;2
+2;КВ-2;3;3.7;2
+2;Т-34-57;3;4.7;1
+2;Т-34-85 (Д-5Т);3;5.3;1
+2;Т-34-85;4;5.7;1
+2;ИС-1;3;5.7;2
+2;ИС-2;4;6.3;2
+2;ИС-2 (1944);4;6.7;2
+2;СУ-85;3;4.3;3
+2;СУ-100;4;6.0;3
+2;Т-44;4;6.7;1
+2;Т-44-100;5;7.0;1
+2;ИС-3;5;7.3;2
+2;ИС-4М;5;7.7;2
+2;Т-54 (1949);5;8.0;1
+2;Т-55А;6;8.3;1
+2;Т-55АМ-1;6;8.7;1;1
+2;Т-62;6;8.7;1
+2;БМП-1;5;8.0;0
+2;БМП-2;6;8.7;0
+2;БМП-3;6;9.0;0
+2;ЗСУ-57-2;5;7.0;4
+2;ЗСУ-23-4;6;8.0;4
+2;Т-64А;6;9.3;1
+2;Т-72А;6;9.3;1
+2;Т-72Б;7;10.3;1
+2;Т-72АВ (ТУРМС-Т);7;10.3;1;1
+2;Т-80Б;7;10.7;1
+2;Т-80У;7;11.3;1
+2;Т-90А;7;11.0;1
+2;Т-80БВМ;8;12.7;1
+2;Т-90М;8;12.7;1
+2;Панцирь-С1;8;12.7;4
+3;Cromwell V;2;3.3;1
+3;Churchill VII;3;4.7;2
+3;Sherman Firefly;3;4.7;1
+3;Centurion Mk 3;4;7.7;1
+3;Conqueror;5;7.7;2
+3;Chieftain Mk 3;6;8.7;1
+3;Challenger Mk 3;7;10.3;1
+3;Challenger 2;7;11.7;1
+3;Challenger 2E;8;12.3;1
+4;Chi-Ha;1;1.3;1
+4;Chi-Nu;2;3.3;1
+4;Chi-To;3;4.7;1
+4;Type 61;4;6.7;1
+4;Type 74 (E);6;9.0;1
+4;Type 90;7;11.3;1
+4;Type 90 (B);7;11.3;1
+4;Type 10;8;12.7;1
+4;TKX;8;12.7;1
+5;M4A4;2;3.7;1
+5;T-34-85;4;5.7;1
+5;IS-2;4;6.3;2
+5;Type 59;5;8.0;1
+5;Type 69;5;8.0;1
+5;ZTZ96A;7;10.3;1
+5;ZTZ99-II;7;11.3;1
+5;ZTZ99A;8;12.7;1
+5;WZ1001(E) LCT;8;12.7;1
+6;M13/40;1;1.3;1
+6;P40;2;3.3;1
+6;Breda 501;3;4.7;3
+6;R3 T20 FA-HS;3;6.0;4
+6;OF-40;5;8.0;1
+6;Centauro I 105;6;9.3;0
+6;Ariete;7;11.7;1
+6;Ariete AMV;8;12.0;1
+6;Leopard 2A7HU;8;12.7;1
+7;B1 bis;2;2.3;2
+7;ARL-44;3;5.3;3
+7;AMX-13;4;6.7;0
+7;AMX-50 (TOA100);5;7.7;1
+7;AMX-30B2;6;8.7;1
+7;Leclerc;7;12.3;1
+7;Leclerc S2;7;12.3;1
+7;Leclerc SXXI;8;12.7;1
+7;Leclerc AZUR;8;12.7;1
+8;Strv m/38;1;1.0;0
+8;Lago I;2;2.7;1
+8;Strv 74;4;5.7;0
+8;Strv 103A;5;8.0;1
+8;Strv 104;6;8.7;1
+8;Strv 121;7;10.7;1
+8;Strv 122A;8;12.7;1
+8;Strv 122B PLSS;8;12.7;1
+8;Strv 122B+;8;12.7;1
+9;M-51;4;6.0;1
+9;Magach 1;5;7.7;1
+9;Magach 3;5;8.0;1
+9;Sho't;5;7.7;1
+9;Merkava Mk.1B;6;9.3;1
+9;Merkava Mk.2B;6;9.7;1
+9;Merkava Mk.3B;7;11.3;1
+9;Merkava Mk.4B;8;12.3;1
+9;Merkava Mk.4M;8;12.7;1
+`;
+
+const base=source.trim().split("\n").map(line=>{
+const [n,name,r,br,t,p]=line.split(";");
+return{
+id:n+":"+name,
+n:+n,name,r:+r,br:+br,t:+t,p:p==="1"
+};
+});
+
+const key="wt_randomizer_3";
+let saved={};
+
+try{
+saved=JSON.parse(localStorage.getItem(key))||{};
+}catch(e){}
+
+const all={
+n:countries.map((_,i)=>i),
+r:ranks.map((_,i)=>i+1),
+t:classes.map((_,i)=>i)
+};
+
+let lang=saved.lang||
+(navigator.language.startsWith("es")?"es":
+navigator.language.startsWith("ru")?"ru":"en");
+
+let custom=saved.custom||[];
+let owned=new Set(saved.owned||[]);
+let used=new Set(saved.used||[]);
+let records=saved.records||[];
+let rolls=saved.rolls||0;
+let selected=saved.selected||{
+n:[...all.n],r:[...all.r],t:[...all.t]
+};
+
+let busy=false;
+let timer;
+let last=null;
+let lastSetup=[];
+
+function tr(text){
+const p=text.split("|");
+return p[{ru:0,en:1,es:2}[lang]]||p[0];
+}
+
+function db(){
+return [...base,...custom];
+}
+
+function make(tag,text,cls=""){
+const e=document.createElement(tag);
+e.textContent=text;
+e.className=cls;
+return e;
+}
+
+function toast(text){
+$("toast").textContent=text;
+$("toast").style.display="block";
+clearTimeout(timer);
+timer=setTimeout(()=>{
+$("toast").style.display="none";
+},3200);
+}
+
+function save(){
+try{
+localStorage.setItem(key,JSON.stringify({
+lang,custom,owned:[...owned],used:[...used],
+records,rolls,selected,
+min:$("min").value,
+max:$("max").value,
+repeat:$("repeat").checked,
+animation:$("animation").checked,
+premium:$("premiumFilter").value,
+size:$("size").value,
+spread:$("spread").value
+}));
+}catch(e){
+$("warning").hidden=false;
+$("warning").textContent=tr(
+"Автосохранение недоступно. Экспортируй ангар.|Storage unavailable. Export your hangar.|Almacenamiento no disponible. Exporta tu hangar."
+);
+}
+}
+
+function go(id){
+if(busy)return;
+
+document.querySelectorAll(".page").forEach(e=>
+e.classList.remove("active"));
+
+document.querySelectorAll("nav button").forEach(e=>
+e.classList.remove("current"));
+
+$(id).classList.add("active");
+$("nav-"+id).classList.add("current");
+window.scrollTo(0,0);
+refresh();
+}
+
+function optionList(id,values,offset=0){
+const old=$(id).value;
+$(id).replaceChildren();
+
+values.forEach((v,i)=>{
+$(id).add(new Option(tr(v),i+offset));
+});
+
+if([...$(id).options].some(x=>x.value===old)){
+$(id).value=old;
+}
+}
+
+function translate(){
+document.documentElement.lang=lang;
+$("language").value=lang;
+
+document.querySelectorAll("[data-t]").forEach(e=>{
+e.textContent=tr(e.dataset.t);
+});
+
+optionList("nation",countries);
+optionList("rank",ranks,1);
+optionList("type",classes);
+
+const old=$("treeNation").value;
+
+$("treeNation").replaceChildren();
+$("treeNation").add(new Option(
+tr("Все нации|All nations|Todas las naciones"),"all"
+));
+
+countries.forEach((n,i)=>{
+$("treeNation").add(new Option(tr(n),i));
+});
+
+$("treeNation").value=old||"all";
+
+$("search").placeholder=tr(
+"🔍 Поиск техники|🔍 Search vehicles|🔍 Buscar vehículos"
+);
+
+drawFilters();
+
+if(last){
+show(last);
+$("status").textContent=tr(
+"Техника выбрана|Vehicle selected|Vehículo seleccionado"
+);
+$("hint").textContent="";
+}else{
+emptyResult();
+}
+
+drawSetup();
+refresh();
+}
+
+function emptyResult(){
+last=null;
+$("vehicle").textContent="WT RANDOMIZER";
+$("status").textContent=tr(
+"ОЖИДАНИЕ ПРИКАЗА|AWAITING ORDERS|ESPERANDO ÓRDENES"
+);
+$("hint").textContent=tr(
+"Запусти рулетку|Start a roll|Gira la ruleta"
+);
+$("info").replaceChildren();
+}
+
+function drawFilters(){
+const groups=[
+["n","nationChips",countries],
+["r","rankChips",ranks],
+["t","classChips",classes]
+];
+
+groups.forEach(([k,id,values])=>{
+$(id).replaceChildren();
+
+values.forEach((v,i)=>{
+const val=k==="r"?i+1:i;
+const active=selected[k].includes(val);
+
+const b=make("button",tr(v),
+"chip"+(active?" active-chip":""));
+
+b.setAttribute("aria-pressed",active);
+
+if(k==="t"){
+b.style.width="100%";
+b.style.marginBottom="7px";
+}
+
+b.onclick=()=>{
+if(active){
+selected[k]=selected[k].filter(x=>x!==val);
+}else{
+selected[k].push(val);
+}
+
+drawFilters();
+refresh();
+};
+
+$(id).appendChild(b);
+});
+});
+}
+
+function group(k,on){
+selected[k]=on?[...all[k]]:[];
+drawFilters();
+refresh();
+}
+
+function resetFilters(){
+selected={
+n:[...all.n],r:[...all.r],t:[...all.t]
+};
+$("min").value=1;
+$("max").value=20;
+$("premiumFilter").value="all";
+drawFilters();
+refresh();
+}
+
+function brRange(a,b){
+$("min").value=a;
+$("max").value=b;
+refresh();
+}
+
+function eligible(){
+const min=Number($("min").value||0);
+const max=Number($("max").value||30);
+const p=$("premiumFilter").value;
+
+return db().filter(v=>
+owned.has(v.id)&&
+selected.n.includes(v.n)&&
+selected.r.includes(v.r)&&
+selected.t.includes(v.t)&&
+v.br>=min&&v.br<=max&&
+(p==="all"||
+(p==="premium"&&v.p)||
+(p==="regular"&&!v.p))
+);
+}
+
+function pool(){
+return eligible().filter(v=>
+!$("repeat").checked||!used.has(v.id)
+);
+}
+
+function refresh(){
+$("total").textContent=owned.size;
+$("available").textContent=pool().length;
+$("count").textContent=rolls;
+
+$("start").hidden=owned.size>0;
+
+$("summary").textContent=
+tr("Наций|Nations|Naciones")+": "+selected.n.length+
+" • "+tr("Рангов|Ranks|Rangos")+": "+selected.r.length+
+" • BR "+($("min").value||0)+"–"+($("max").value||30)+
+" • "+tr("Подходит|Matching|Coinciden")+": "+eligible().length;
+
+$("hangarTitle").textContent=
+tr("Мой ангар|My hangar|Mi hangar")+" ("+owned.size+")";
+
+drawTree();
+drawHangar();
+drawHistory();
+save();
+}
+
+function show(v){
+$("vehicle").textContent=v.name;
+$("info").replaceChildren();
+
+const labels=[
+tr(countries[v.n]),
+tr("Ранг|Rank|Rango")+" "+ranks[v.r-1],
+"BR "+v.br.toFixed(1),
+tr(classes[v.t])
+];
+
+if(v.p)labels.push("⭐ Premium");
+
+labels.forEach(s=>{
+$("info").appendChild(make("span",s,"badge"));
+});
+}
+
+function pick(list){
+return list[Math.floor(Math.random()*list.length)];
+}
+
+function record(v){
+used.add(v.id);
+records.unshift({...v,date:Date.now()});
+records=records.slice(0,100);
+}
+
+async function spin(){
+if(busy)return;
+
+const list=pool();
+
+if(!list.length){
+toast(tr(
+"Нет доступной техники. Проверь ангар, фильтры или сбрось повторения.|No vehicles available. Check filters, hangar or reset repeats.|No hay vehículos disponibles. Revisa los filtros o reinicia la selección."
+));
+return;
+}
+
+busy=true;
+const result=pick(list);
+$("roll").disabled=true;
+$("language").disabled=true;
+$("repeat").disabled=true;
+$("animation").disabled=true;
+
+lastSetup=[];
+drawSetup();
+
+$("vehicle").classList.remove("win");
+
+try{
+
+if($("animation").checked&&
+!matchMedia("(prefers-reduced-motion:reduce)").matches){
+
+$("status").textContent=tr(
+"ПОДБОР ТЕХНИКИ|SELECTING VEHICLE|SELECCIONANDO"
+);
+
+$("hint").textContent="•••";
+$("vehicle").classList.add("rolling");
+
+for(let i=0;i<21;i++){
+show(pick(list));
+
+await new Promise(resolve=>
+setTimeout(resolve,35+i*i*.45)
+);
+}
+}
+
+$("vehicle").classList.remove("rolling");
+$("vehicle").classList.add("win");
+
+last=result;
+show(result);
+
+$("status").textContent=tr(
+"ТЕХНИКА ВЫБРАНА|VEHICLE SELECTED|VEHÍCULO SELECCIONADO"
+);
+
+$("hint").textContent=
+tr("Вероятность|Probability|Probabilidad")+
+": "+(100/list.length).toFixed(2)+"%";
+
+record(result);
+rolls++;
+
+}finally{
+busy=false;
+$("roll").disabled=false;
+$("language").disabled=false;
+$("repeat").disabled=false;
+$("animation").disabled=false;
+refresh();
+}
+}
+
+function setup(){
+if(busy)return;
+
+const list=pool();
+const size=+$("size").value;
+const spread=+$("spread").value;
+
+const valid=[];
+
+list.forEach(v=>{
+const matches=list.filter(x=>
+x.n===v.n&&
+x.br>=v.br&&
+x.br-v.br<=spread+.001
+);
+
+if(matches.length>=size){
+valid.push({v,matches});
+}
+});
+
+if(!valid.length){
+toast(tr(
+"Недостаточно машин одной нации с подходящим БР.|Not enough matching vehicles from one nation.|No hay suficientes vehículos compatibles de una nación."
+));
+return;
+}
+
+const choice=pick(valid);
+
+lastSetup=[choice.v];
+
+const rest=choice.matches.filter(x=>
+x.id!==choice.v.id
+);
+
+while(lastSetup.length<size){
+const i=Math.floor(Math.random()*rest.length);
+lastSetup.push(rest.splice(i,1)[0]);
+}
+
+lastSetup.sort((a,b)=>b.br-a.br);
+lastSetup.forEach(record);
+
+last=lastSetup[0];
+show(last);
+rolls++;
+
+$("status").textContent=tr(
+"СЕТАП СОБРАН|LINEUP READY|ALINEACIÓN LISTA"
+);
+
+$("hint").textContent=
+tr("Машин|Vehicles|Vehículos")+": "+size;
+
+drawSetup();
+refresh();
+
+$("setupResult").scrollIntoView({
+behavior:"smooth",block:"nearest"
+});
+}
+
+function drawSetup(){
+$("setupResult").replaceChildren();
+
+if(!lastSetup.length)return;
+
+const panel=make("div","","panel");
+
+panel.appendChild(make("h2",
+"⚔️ "+tr(countries[lastSetup[0].n])
+));
+
+lastSetup.forEach(v=>panel.appendChild(card(v)));
+
+$("setupResult").appendChild(panel);
+}
+
+function resetUsed(){
+if(busy)return;
+used.clear();
+refresh();
+toast(tr("Повторения сброшены|Repeats reset|Selección reiniciada"));
+}
+
+function card(v){
+const box=make("div","","item");
+const left=make("div","");
+
+left.appendChild(make("strong",
+(v.p?"⭐ ":"")+v.name
+));
+
+left.appendChild(make("div",
+tr(countries[v.n])+" • "+ranks[v.r-1]+
+" • BR "+v.br.toFixed(1)+" • "+tr(classes[v.t]),
+"muted"
+));
+
+box.appendChild(left);
+return box;
+}
+
+function shown(){
+const q=$("search").value.trim().toLowerCase();
+const n=$("treeNation").value;
+
+return db().filter(v=>
+(n==="all"||v.n===Number(n))&&
+v.name.toLowerCase().includes(q)
+).sort((a,b)=>a.n-b.n||a.r-b.r||a.br-b.br);
+}
+
+function setOwned(id,on){
+if(on){
+owned.add(id);
+}else{
+owned.delete(id);
+used.delete(id);
+}
+}
+
+function drawTree(){
+const box=$("database");
+box.replaceChildren();
+
+const list=shown();
+
+$("treeCount").textContent=
+tr("Выбрано|Selected|Seleccionados")+": "+
+list.filter(v=>owned.has(v.id)).length+
+" / "+list.length;
+
+list.forEach(v=>{
+const c=card(v);
+
+if(owned.has(v.id))c.classList.add("owned");
+
+const check=document.createElement("input");
+check.type="checkbox";
+check.checked=owned.has(v.id);
+check.setAttribute("aria-label",v.name);
+
+check.onchange=()=>{
+setOwned(v.id,check.checked);
+refresh();
+};
+
+c.onclick=e=>{
+if(e.target!==check){
+setOwned(v.id,!owned.has(v.id));
+refresh();
+}
+};
+
+c.appendChild(check);
+box.appendChild(c);
+});
+}
+
+function mark(on){
+shown().forEach(v=>setOwned(v.id,on));
+refresh();
+}
+
+function drawHangar(){
+const box=$("ownedList");
+box.replaceChildren();
+
+db().filter(v=>owned.has(v.id)).forEach(v=>{
+const c=card(v);
+const b=make("button","✕","small danger");
+
+b.setAttribute("aria-label",
+tr("Убрать|Remove|Quitar")+" "+v.name
+);
+
+b.onclick=()=>{
+setOwned(v.id,false);
+refresh();
+};
+
+c.appendChild(b);
+box.appendChild(c);
+});
+}
+
+function drawHistory(){
+const box=$("log");
+box.replaceChildren();
+
+if(!records.length){
+box.appendChild(make("p",
+tr("История пуста|No history|Historial vacío"),"muted"
+));
+return;
+}
+
+records.forEach(v=>{
+const c=card(v);
+const time=make("div",
+new Date(v.date).toLocaleString(lang),"muted"
+);
+
+time.style.fontSize="11px";
+c.appendChild(time);
+box.appendChild(c);
+});
+}
+
+function clearLog(){
+records=[];
+refresh();
+}
+
+function clearOwned(){
+if(!confirm(tr(
+"Очистить ангар? Техника останется в каталоге.|Clear hangar? Vehicles remain in the catalog.|¿Vaciar el hangar? Los vehículos permanecerán en el catálogo."
+)))return;
+
+owned.clear();
+used.clear();
+lastSetup=[];
+emptyResult();
+drawSetup();
+refresh();
+}
+
+function demo(){
+if(busy)return;
+
+base.forEach(v=>owned.add(v.id));
+used.clear();
+resetFilters();
+
+toast(tr(
+"Демо-ангар загружен|Demo hangar loaded|Hangar de prueba cargado"
+));
+}
+
+$("addForm").onsubmit=e=>{
+e.preventDefault();
+
+const name=$("name").value.trim();
+const n=+$("nation").value;
+
+if(!name)return;
+
+const existing=db().find(v=>
+v.n===n&&v.name.toLowerCase()===name.toLowerCase()
+);
+
+if(existing){
+owned.add(existing.id);
+}else{
+const v={
+id:"user:"+Date.now()+":"+Math.random(),
+name,n,
+r:+$("rank").value,
+t:+$("type").value,
+br:+$("br").value,
+p:$("premium").checked
+};
+
+custom.push(v);
+owned.add(v.id);
+}
+
+$("name").value="";
+$("premium").checked=false;
+
+refresh();
+
+toast(tr(
+"Техника добавлена|Vehicle added|Vehículo añadido"
+));
+};
+
+function backup(){
+const vehicles=db().filter(v=>owned.has(v.id));
+
+const blob=new Blob([
+JSON.stringify({version:3,vehicles},null,2)
+],{type:"application/json"});
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download="WT-Randomizer-Hangar.json";
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+
+$("file").onchange=async e=>{
+const file=e.target.files[0];
+if(!file)return;
+
+try{
+const parsed=JSON.parse(await file.text());
+
+if(!Array.isArray(parsed.vehicles)){
+throw new Error();
+}
+
+let added=0;
+
+for(const v of parsed.vehicles){
+
+if(!v||typeof v.name!=="string"||
+!v.name.trim()||v.name.length>80||
+!all.n.includes(v.n)||
+!all.r.includes(v.r)||
+!all.t.includes(v.t)||
+!Number.isFinite(v.br)||v.br<=0||v.br>30){
+continue;
+}
+
+let target=db().find(x=>
+x.n===v.n&&
+x.name.toLowerCase()===v.name.trim().toLowerCase()
+);
+
+if(!target){
+target={
+id:"user:"+Date.now()+":"+Math.random(),
+name:v.name.trim(),
+n:v.n,r:v.r,t:v.t,br:v.br,p:v.p===true
+};
+custom.push(target);
+}
+
+if(!owned.has(target.id))added++;
+
+owned.add(target.id);
+}
+
+refresh();
+
+toast(tr("Добавлено|Added|Añadidos")+": "+added);
+
+}catch(error){
+toast(tr(
+"Неверный файл|Invalid file|Archivo no válido"
+));
+}
+
+e.target.value="";
+};
+
+$("language").onchange=()=>{
+lang=$("language").value;
+translate();
+};
+
+$("treeNation").onchange=drawTree;
+$("search").oninput=drawTree;
+
+["min","max","repeat","animation",
+"premiumFilter","size","spread"].forEach(id=>{
+$(id).onchange=refresh;
+});
+
+document.addEventListener("keydown",e=>{
+if(e.code==="Space"&&!e.repeat&&
+$("home").classList.contains("active")&&
+!["INPUT","BUTTON","SELECT","TEXTAREA"].includes(
+document.activeElement.tagName
+)){
+e.preventDefault();
+spin();
+}
+});
+
+$("min").value=saved.min??1;
+$("max").value=saved.max??20;
+$("repeat").checked=saved.repeat??true;
+$("animation").checked=saved.animation??true;
+$("premiumFilter").value=saved.premium||"all";
+$("size").value=saved.size||"3";
+$("spread").value=saved.spread||"0.7";
+
+translate();
+
+$("nation").value="2";
+$("rank").value="4";
+$("type").value="1";
+</script>
+</body>
+</html>
