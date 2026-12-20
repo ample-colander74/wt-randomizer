@@ -403,3 +403,347 @@ html.wt-no-effects body nav button {
     transition: none !important;
   }
 }
+/* =========================================
+   WT RANDOMIZER 3.1.2.1
+   SELECTION & NOTIFICATION FIX
+   ========================================= */
+
+/* LIGHT THEME - FILTER BUTTONS */
+
+html[data-wt-theme="light"]
+body #filters button {
+  background: #edf1eb !important;
+  color: #26372b !important;
+  border-color: #bdc9bc !important;
+  transition:
+    background-color .15s ease,
+    border-color .15s ease,
+    color .15s ease,
+    box-shadow .15s ease;
+}
+
+/* SELECTED FILTERS */
+
+html[data-wt-theme="light"]
+body #filters button:is(
+  .active,
+  .selected,
+  .on,
+  .sel,
+  .chosen,
+  .checked,
+  .enabled,
+  .picked,
+  .is-active,
+  .is-selected,
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  [aria-checked="true"],
+  [data-selected="true"]
+),
+
+html[data-wt-theme="light"]
+body #filters .on,
+
+html[data-wt-theme="light"]
+body #filters .selected,
+
+html[data-wt-theme="light"]
+body #filters .sel,
+
+html[data-wt-theme="light"]
+body #filters .chip.active,
+
+html[data-wt-theme="light"]
+body #filters .chip.on,
+
+html[data-wt-theme="light"]
+body #filters .chip.selected,
+
+html[data-wt-theme="light"]
+body #filters .chip.sel,
+
+html[data-wt-theme="light"]
+body #filters .choice.active,
+
+html[data-wt-theme="light"]
+body #filters .choice.on,
+
+html[data-wt-theme="light"]
+body #filters .choice.selected {
+
+  background: linear-gradient(
+    180deg,
+    #ffbd70,
+    #f3a345
+  ) !important;
+
+  color: #382008 !important;
+
+  border-color: #c66b12 !important;
+
+  box-shadow:
+    inset 0 0 0 1px #d77b1a,
+    0 2px 4px rgba(153,80,12,.13)
+    !important;
+
+  font-weight: 800 !important;
+
+  opacity: 1 !important;
+}
+
+/* TEXT INSIDE SELECTED FILTERS */
+
+html[data-wt-theme="light"]
+body #filters :is(
+  .selected,
+  .on,
+  .sel,
+  .chosen,
+  .checked,
+  .picked,
+  .is-selected,
+  [aria-pressed="true"],
+  [aria-selected="true"]
+) > * {
+
+  color: #382008 !important;
+  opacity: 1 !important;
+}
+
+/* CHECKBOX BASED FILTER BUTTONS */
+
+html[data-wt-theme="light"]
+body #filters label:is(
+  .chip,
+  .choice,
+  .option,
+  .filter
+):has(input:checked) {
+
+  background: #ffb75e !important;
+  color: #382008 !important;
+  border-color: #c66b12 !important;
+
+  box-shadow:
+    inset 0 0 0 1px #d77b1a !important;
+
+  font-weight: 800 !important;
+}
+
+/* FILTER BUTTON PRESS */
+
+html[data-wt-theme="light"]
+body #filters button:active:not(:disabled) {
+
+  transform: scale(.97);
+
+  filter: brightness(.94);
+}
+
+/* DISABLED FILTERS */
+
+html[data-wt-theme="light"]
+body #filters button:disabled {
+
+  opacity: .50 !important;
+
+  cursor: default;
+}
+
+/* =========================================
+   VEHICLE CATALOG SELECTION
+   ========================================= */
+
+html[data-wt-theme="light"]
+body #tree button:is(
+  .selected,
+  .on,
+  .sel,
+  .checked,
+  .is-selected,
+  [aria-pressed="true"],
+  [aria-selected="true"]
+),
+
+html[data-wt-theme="light"]
+body #hangar button:is(
+  .selected,
+  .on,
+  .sel,
+  .checked,
+  .is-selected,
+  [aria-pressed="true"],
+  [aria-selected="true"]
+) {
+
+  background: #ffb75e !important;
+  color: #382008 !important;
+  border-color: #c66b12 !important;
+  font-weight: 800 !important;
+}
+
+/* SELECTED VEHICLE CARDS */
+
+html[data-wt-theme="light"]
+body #tree .card:has(input[type="checkbox"]:checked),
+
+html[data-wt-theme="light"]
+body #tree .card.selected,
+
+html[data-wt-theme="light"]
+body #tree .card.owned {
+
+  background: #fff1dc !important;
+
+  border-color: #df8c34 !important;
+
+  box-shadow:
+    inset 4px 0 0 #ed912d !important;
+}
+
+/* =========================================
+   ROULETTE SETTINGS SELECTION
+   ========================================= */
+
+html[data-wt-theme="light"]
+body #home .panel:not(.hero)
+button:is(
+  .selected,
+  .on,
+  .sel,
+  .wt-selected,
+  .wt-active,
+  [aria-pressed="true"],
+  [aria-selected="true"]
+) {
+
+  background: #ffb75e !important;
+
+  color: #382008 !important;
+
+  border-color: #c66b12 !important;
+
+  font-weight: 800 !important;
+}
+
+/* =========================================
+   CHECKBOXES
+   ========================================= */
+
+html[data-wt-theme="light"]
+body input[type="checkbox"],
+
+html[data-wt-theme="light"]
+body input[type="radio"] {
+
+  accent-color: #ce6c09 !important;
+}
+
+/* =========================================
+   NOTIFICATIONS - LIGHT
+   ========================================= */
+
+html[data-wt-theme="light"]
+body #toast,
+
+html[data-wt-theme="light"]
+body .toast,
+
+html[data-wt-theme="light"]
+body .notification,
+
+html[data-wt-theme="light"]
+body .snackbar,
+
+html[data-wt-theme="light"]
+body .wt-toast,
+
+html[data-wt-theme="light"]
+body [role="alert"] {
+
+  background: #fff4e3 !important;
+
+  color: #39250f !important;
+
+  border: 1.5px solid #db8127 !important;
+
+  border-radius: 13px !important;
+
+  font-weight: 650 !important;
+
+  line-height: 1.45 !important;
+
+  text-shadow: none !important;
+
+  box-shadow:
+    0 5px 20px rgba(80,47,10,.18)
+    !important;
+}
+
+html[data-wt-theme="light"]
+body #toast *,
+
+html[data-wt-theme="light"]
+body .toast *,
+
+html[data-wt-theme="light"]
+body .wt-toast *,
+
+html[data-wt-theme="light"]
+body .notification * {
+
+  color: #39250f !important;
+  text-shadow: none !important;
+}
+
+/* =========================================
+   NOTIFICATIONS - DARK
+   ========================================= */
+
+html[data-wt-theme="dark"]
+body #toast,
+
+html[data-wt-theme="dark"]
+body .toast,
+
+html[data-wt-theme="dark"]
+body .wt-toast {
+
+  background: #252f32 !important;
+
+  color: #f5f1e8 !important;
+
+  border: 1px solid #e39745 !important;
+
+  border-radius: 13px !important;
+
+  line-height: 1.45 !important;
+
+  font-weight: 600 !important;
+
+  box-shadow:
+    0 6px 24px rgba(0,0,0,.35)
+    !important;
+}
+
+/* =========================================
+   EMPTY AVAILABLE POOL
+   ========================================= */
+
+html[data-wt-theme="light"]
+body #available {
+
+  font-weight: 850;
+}
+
+/* ACCESSIBILITY */
+
+html.wt-no-effects body #filters button {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body #filters button {
+    transition: none !important;
+  }
