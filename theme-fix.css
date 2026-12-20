@@ -1,0 +1,405 @@
+/* =========================================
+   WT RANDOMIZER
+   3.1.1.1 LIGHT THEME HOTFIX
+   ========================================= */
+
+/* LIGHT THEME PALETTE */
+
+html[data-wt-theme="light"] {
+  --wt-light-text: #202c25;
+  --wt-light-secondary: #46594c;
+  --wt-light-border: #bdc9bc;
+  --wt-light-chip: #e4ebe2;
+  --wt-light-accent: #984700;
+  --wt-light-active: #ffead0;
+  --wt-light-orange: #ed912d;
+}
+
+/* =========================================
+   RESULT CARD
+   ========================================= */
+
+html[data-wt-theme="light"] #home .hero {
+  background: #f9faf7 !important;
+  color: #202c25 !important;
+  border-color: #c4cec2 !important;
+}
+
+html[data-wt-theme="light"] #home #vehicle {
+  color: #1c2a22 !important;
+  text-shadow: none !important;
+}
+
+html[data-wt-theme="light"] #home #status {
+  color: #50644f !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] #home #hint {
+  color: #46594c !important;
+  opacity: 1 !important;
+}
+
+/* VEHICLE INFORMATION BADGES */
+
+html[data-wt-theme="light"] #home #info {
+  color: #24372b !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] #home #info > * {
+  background: #e4ebe2 !important;
+  color: #24372b !important;
+  border: 1px solid #bdc9bc !important;
+  border-radius: 7px !important;
+  padding: 7px 11px !important;
+  font-weight: 650 !important;
+  font-size: 13px;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-wt-theme="light"] #home #info > * * {
+  color: #24372b !important;
+  background: transparent !important;
+  opacity: 1 !important;
+}
+
+/* TANK SHADOW */
+
+html[data-wt-theme="light"] #home .hero .tank {
+  filter: drop-shadow(
+    0 6px 7px rgba(33, 53, 31, .15)
+  ) !important;
+}
+
+html[data-wt-theme="light"] #home .hero .tank ellipse {
+  opacity: .35;
+}
+
+/* =========================================
+   VEHICLE CHARACTERISTICS
+   ========================================= */
+
+html[data-wt-theme="light"] #home .wt-details {
+  background: #ffffff !important;
+  color: #24372b !important;
+  border: 1px solid #bdc9bc !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+html[data-wt-theme="light"] #home .wt-details summary {
+  background: #eef2eb !important;
+  color: #293f2e !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  cursor: pointer;
+}
+
+html[data-wt-theme="light"] #home .wt-details summary * {
+  color: #293f2e !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html[data-wt-theme="light"] #home .wt-details summary::after {
+  color: #b95700 !important;
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] #home .wt-details[open] summary {
+  background: #e3ebdf !important;
+  border-bottom: 1px solid #bdc9bc !important;
+}
+
+html[data-wt-theme="light"] #home .wt-details-body {
+  background: #ffffff !important;
+  color: #24372b !important;
+}
+
+html[data-wt-theme="light"] #home .wt-detail-row {
+  background: transparent !important;
+  color: #334c39 !important;
+  border-color: #d5ddd2 !important;
+}
+
+html[data-wt-theme="light"] #home .wt-detail-row > * {
+  color: #334c39 !important;
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] #home .wt-detail-row > :last-child {
+  color: #182b1e !important;
+  font-weight: 750 !important;
+}
+
+html[data-wt-theme="light"] #home .wt-tiny-note {
+  color: #52634f !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   ROULETTE CONTRAST
+   ========================================= */
+
+html[data-wt-theme="light"] #home .wt-roulette {
+  background: #f7f9f5 !important;
+  border-color: #bdc9bc !important;
+}
+
+html[data-wt-theme="light"] #home #wtTitle {
+  color: #405946 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] #home .wt-window {
+  background: #dce5d9 !important;
+}
+
+html[data-wt-theme="light"] #home #wtTrack > * {
+  background: #f8faf6 !important;
+  border-color: #b5c4b4 !important;
+  color: #2c4131 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html[data-wt-theme="light"] #home #wtTrack > * > * {
+  color: #2c4131 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html[data-wt-theme="light"] #home #wtTrack > * small {
+  color: #52654f !important;
+  opacity: 1 !important;
+}
+
+/* SELECTED VEHICLE */
+
+html[data-wt-theme="light"] #home #wtTrack > :is(
+  .active,
+  .selected,
+  .winner,
+  .center,
+  .wt-active,
+  .wt-selected,
+  .wt-winner,
+  .wt-current,
+  .wt-center,
+  .win,
+  .target
+) {
+  background: #fff0da !important;
+  border-color: #df8121 !important;
+  color: #8c4000 !important;
+  box-shadow: inset 0 0 0 2px #e98d2a !important;
+}
+
+html[data-wt-theme="light"] #home #wtTrack > :is(
+  .active,
+  .selected,
+  .winner,
+  .center,
+  .wt-active,
+  .wt-selected,
+  .wt-winner,
+  .wt-current,
+  .wt-center,
+  .win,
+  .target
+) > * {
+  color: #8c4000 !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+   ========================================= */
+
+body nav button[id^="nav-"] {
+  position: relative;
+  border-radius: 9px !important;
+  transition:
+    background-color .18s ease,
+    color .18s ease;
+}
+
+body nav button[id^="nav-"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* LIGHT NAVIGATION */
+
+html[data-wt-theme="light"] body nav {
+  background: #f8faf6 !important;
+  border-top: 1px solid #b5c3b2 !important;
+  box-shadow: 0 -3px 16px rgba(0,0,0,.06);
+}
+
+html[data-wt-theme="light"] body nav button[id^="nav-"] {
+  background: transparent !important;
+  color: #52644f !important;
+  border-color: transparent !important;
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] body nav button[id^="nav-"] > * {
+  color: inherit !important;
+  opacity: 1 !important;
+}
+
+/* ACTIVE NAVIGATION - LIGHT */
+
+html[data-wt-theme="light"] body nav button[id^="nav-"].active,
+html[data-wt-theme="light"] body nav button[aria-current="page"],
+html[data-wt-theme="light"] body:has(#home.active) #nav-home,
+html[data-wt-theme="light"] body:has(#filters.active) #nav-filters,
+html[data-wt-theme="light"] body:has(#tree.active) #nav-tree,
+html[data-wt-theme="light"] body:has(#hangar.active) #nav-hangar,
+html[data-wt-theme="light"] body:has(#history.active) #nav-history {
+  background: #ffe8cb !important;
+  color: #8c4000 !important;
+  font-weight: 850 !important;
+  box-shadow: inset 0 0 0 1px #edc18e !important;
+}
+
+html[data-wt-theme="light"] body nav button.active::before,
+html[data-wt-theme="light"] body nav button[aria-current="page"]::before,
+html[data-wt-theme="light"] body:has(#home.active) #nav-home::before,
+html[data-wt-theme="light"] body:has(#filters.active) #nav-filters::before,
+html[data-wt-theme="light"] body:has(#tree.active) #nav-tree::before,
+html[data-wt-theme="light"] body:has(#hangar.active) #nav-hangar::before,
+html[data-wt-theme="light"] body:has(#history.active) #nav-history::before {
+  background: #df7816 !important;
+}
+
+/* ACTIVE NAVIGATION - DARK */
+
+html[data-wt-theme="dark"] body nav button[id^="nav-"].active,
+html[data-wt-theme="dark"] body nav button[aria-current="page"],
+html[data-wt-theme="dark"] body:has(#home.active) #nav-home,
+html[data-wt-theme="dark"] body:has(#filters.active) #nav-filters,
+html[data-wt-theme="dark"] body:has(#tree.active) #nav-tree,
+html[data-wt-theme="dark"] body:has(#hangar.active) #nav-hangar,
+html[data-wt-theme="dark"] body:has(#history.active) #nav-history {
+  background: rgba(243,154,55,.12) !important;
+  color: #ffb75c !important;
+  font-weight: 850 !important;
+  box-shadow: inset 0 0 0 1px rgba(243,154,55,.24) !important;
+}
+
+html[data-wt-theme="dark"] body nav button.active::before,
+html[data-wt-theme="dark"] body nav button[aria-current="page"]::before,
+html[data-wt-theme="dark"] body:has(#home.active) #nav-home::before,
+html[data-wt-theme="dark"] body:has(#filters.active) #nav-filters::before,
+html[data-wt-theme="dark"] body:has(#tree.active) #nav-tree::before,
+html[data-wt-theme="dark"] body:has(#hangar.active) #nav-hangar::before,
+html[data-wt-theme="dark"] body:has(#history.active) #nav-history::before {
+  background: #f39a37 !important;
+  box-shadow: 0 0 8px rgba(243,154,55,.35);
+}
+
+/* =========================================
+   LINEUP CARDS
+   ========================================= */
+
+html[data-wt-theme="light"] #home .wt-slot {
+  background: #ffffff !important;
+  color: #24372b !important;
+  border-color: #bdc9bc !important;
+}
+
+html[data-wt-theme="light"] #home .wt-slot strong,
+html[data-wt-theme="light"] #home .wt-slot b {
+  color: #203627 !important;
+}
+
+html[data-wt-theme="light"] #home .wt-slot small,
+html[data-wt-theme="light"] #home .wt-slot .muted {
+  color: #50634f !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   ADDITIONAL CONTRAST
+   ========================================= */
+
+html[data-wt-theme="light"] #home .stats > div {
+  background: #f9faf7 !important;
+  border-color: #bdc9bc !important;
+}
+
+html[data-wt-theme="light"] #home .stats .muted {
+  color: #46594c !important;
+}
+
+html[data-wt-theme="light"] #home #total,
+html[data-wt-theme="light"] #home #available,
+html[data-wt-theme="light"] #home #count {
+  opacity: 1 !important;
+}
+
+html[data-wt-theme="light"] #home #roll {
+  color: #251708 !important;
+  border: 1px solid #d7832d !important;
+  background: linear-gradient(
+    180deg,
+    #ffb45f,
+    #ee912d
+  ) !important;
+  box-shadow: 0 3px 8px rgba(173,96,21,.13);
+}
+
+html[data-wt-theme="light"] #home .wt-action-zone > button:not(.primary) {
+  background: #eaf0e7 !important;
+  color: #253b2b !important;
+  border-color: #b6c6b3 !important;
+}
+
+html[data-wt-theme="light"] #wtSettings311 .wt-section-title {
+  color: #974900 !important;
+}
+
+html[data-wt-theme="light"] #wtSettings311 .wt-settings-note {
+  color: #495e4c !important;
+}
+
+html[data-wt-theme="light"] #wtSettings311 .wt-about-version {
+  color: #974900 !important;
+}
+
+html[data-wt-theme="light"] #wtSettings311 .wt-save-indicator {
+  color: #326627 !important;
+}
+
+html[data-wt-theme="light"] footer {
+  color: #52644f !important;
+}
+
+/* ACCESSIBILITY */
+
+html.wt-no-effects body nav button {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body nav button {
+    transition: none !important;
+  }
+}
